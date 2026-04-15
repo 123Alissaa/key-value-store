@@ -1,0 +1,12 @@
+FROM golang:1.23-alpine AS builder
+WORKDIR /app
+COPY go.mod ./
+RUN go mod download
+COPY . .
+RUN go build -o kvproxy ./cmd/proxy
+
+FROM alpine:latest
+WORKDIR /app
+COPY --from=builder /app/kvproxy .
+EXPOSE 6379
+CMD ["./kvproxy"]

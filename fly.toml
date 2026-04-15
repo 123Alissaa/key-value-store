@@ -1,0 +1,20 @@
+# fly.toml app configuration file generated for kvproxy on 2026-04-15T10:42:33-04:00
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'kvproxy'
+primary_region = 'iad'
+
+[[services]]
+  protocol = "tcp"
+  internal_port = 6379
+
+  [[services.ports]]
+    port = 6379
+    handlers = []
+
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
